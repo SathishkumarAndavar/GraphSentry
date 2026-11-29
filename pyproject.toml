@@ -1,3 +1,4 @@
+
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -5,11 +6,30 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "graphsentry"
 version = "0.1.0"
-description = "Graph-based topology monitoring"
+description = "Dependency-aware AI incident diagnosis and safe remediation platform"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
-dependencies = []
+
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "networkx>=3.3",
+    "PyYAML>=6.0",
+    "opentelemetry-api>=1.27",
+    "opentelemetry-sdk>=1.27"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27"
+]
 
 [tool.setuptools.packages.find]
 include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
